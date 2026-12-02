@@ -1,13 +1,43 @@
 import pytest
 
-from day01 import sum_lengths
+from day01 import multiply_most_common
 
 
 @pytest.mark.parametrize(
     "input,expected",
     [
-        [["abc", "def"], 6],
+        [[], 1],
+        [[1, 1, 2, 2, 3, 3], 6],
+        [[1, 1, 1], 1],
+        [[2, 2, 2], 2],
+        [[3, 3, 1, 4, 4, 6, 6], 72],
+        [
+            [
+                "57",
+                "57",
+                "55",
+                "57",
+                "76",
+                "78",
+                "57",
+                "45",
+                "43",
+                "78",
+                "43",
+                "76",
+                "43",
+                "78",
+                "57",
+                "45",
+                "57",
+                "76",
+                "43",
+                "43",
+                "76",
+            ],
+            186276,
+        ],
     ],
 )
-def test_sum_lengths(input, expected):
-    assert sum_lengths(input) == expected
+def test_multiply_most_common(input, expected):
+    assert multiply_most_common(input) == expected

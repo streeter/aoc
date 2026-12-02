@@ -4,9 +4,12 @@ from collections.abc import Callable
 from ordered_set import OrderedSet
 
 
-def read_input_lines(name="input.txt"):
+def read_input_lines(name="input.txt", func=None) -> list[str]:
     with open("input.txt", "r") as fp:
-        return [l.strip() for l in fp]
+        if func:
+            return [func(l.strip()) for l in fp]
+        else:
+            return [l.strip() for l in fp]
 
 
 class Matrix(list):

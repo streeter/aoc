@@ -1,14 +1,27 @@
 #!/usr/bin/env -S uv run --script
 
+from collections import Counter
+from functools import reduce
+
 from utils import read_input_lines
 
 
-def sum_lengths(lines):
-    return sum([len(line) for line in lines])
+def most_common(lines):
+    mc = Counter(lines)
+
+    results = mc.most_common(3)
+    return [r[0] for r in results]
+
+
+def multiply_most_common(lines):
+    int_lies = [int(l) for l in lines]
+
+    common = most_common(int_lies)
+
+    return reduce(lambda x, y: x * y, common, 1)
 
 
 if __name__ == "__main__":
-    lines = read_input_lines()
+    lines = read_input_lines(func=int)
 
-    # TODO
-    sum_lengths(lines)
+    print(f"most common: {multiply_most_common(lines)}")
