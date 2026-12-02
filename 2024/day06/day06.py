@@ -4,7 +4,6 @@ import sys
 
 from utils import read_input_lines, read_lines_as_matrix
 
-
 GUARDS = ["^", ">", "v", "<"]
 
 OBSTACLE = "#"

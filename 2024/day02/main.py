@@ -4,7 +4,7 @@ from utils import format_lines_as_numbers
 
 
 def safe_report(report, decrease=False):
-    print(f"evaluating report {*report,}")
+    print(f"evaluating report {(*report,)}")
 
     iter_report = iter(report)
     previous = next(iter_report)

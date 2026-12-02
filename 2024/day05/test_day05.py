@@ -1,7 +1,6 @@
 import pytest
 
-from day05 import is_correctly_ordered, fix_ordering
-
+from day05 import fix_ordering, is_correctly_ordered
 
 EXAMPLE_RULES = [
     [47, 53],

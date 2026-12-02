@@ -6,7 +6,7 @@ from utils import read_input_lines
 def disk_str(disk: dict):
     max_pos = max(disk.keys()) + 1
 
-    vals = [str(disk.get(pos, ".")) for pos in range(0, max_pos)]
+    vals = [str(disk.get(pos, ".")) for pos in range(max_pos)]
 
     return "".join(vals)
 
@@ -30,7 +30,7 @@ if __name__ == "__main__":
         length = int(ch)
         if pos % 2 == 0:
             file_chunks[pos // 2] = (pos, length)
-            for _ in range(0, length):
+            for _ in range(length):
                 disk[disk_index] = pos // 2
                 disk_index += 1
         else:
@@ -75,8 +75,6 @@ if __name__ == "__main__":
                     # add in a chunk
                     chunks_to_use[chnk_pos + length] = remainder
                 break
-
-        pass
 
     ######
 

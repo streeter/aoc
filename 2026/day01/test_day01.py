@@ -11,4 +11,3 @@ from day01 import sum_lengths
 )
 def test_sum_lengths(input, expected):
     assert sum_lengths(input) == expected
-

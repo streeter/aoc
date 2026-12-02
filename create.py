@@ -36,7 +36,6 @@ from {day_name} import sum_lengths
 )
 def test_sum_lengths(input, expected):
     assert sum_lengths(input) == expected
-
 """
 
 
@@ -68,7 +67,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     year_str = str(args.year)
-    day_str = "{:02d}".format(args.day)
+    day_str = f"{args.day:02d}"
     day_name = f"day{day_str}"
 
     day_dir = os.path.join(

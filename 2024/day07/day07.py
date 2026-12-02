@@ -2,7 +2,7 @@
 
 import operator
 
-from utils import read_input_lines, ints
+from utils import ints, read_input_lines
 
 
 def concatenate(first: int, second: int) -> int:

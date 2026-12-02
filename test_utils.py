@@ -1,6 +1,6 @@
 import pytest
 
-from utils import read_lines_as_matrix, middle_of_list, chars, ints
+from utils import chars, ints, middle_of_list, read_lines_as_matrix
 
 
 def test_read_lines_as_matrix():

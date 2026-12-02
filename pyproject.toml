@@ -5,4 +5,15 @@ requires-python = ">=3.12"
 dependencies = ["ordered-set"]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "pytest",
+    "ruff>=0.17.3",
+]
+
+[tool.ruff]
+fix = true
+# Each day links to the same utils.py at the repository root.
+extend-exclude = ["*/day*/utils.py"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["day[0-9][0-9]"]

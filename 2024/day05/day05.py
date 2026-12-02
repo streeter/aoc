@@ -2,8 +2,7 @@
 
 from functools import cmp_to_key
 
-
-from utils import read_input_lines, middle_of_list, split_and_cast
+from utils import middle_of_list, read_input_lines, split_and_cast
 
 
 def is_correctly_ordered(update, rules):

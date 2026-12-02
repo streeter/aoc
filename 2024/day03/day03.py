@@ -51,9 +51,7 @@ class MulScanner(Scanner):
                 second = self.scan("[0-9]{1,3}")
                 if not second:
                     continue
-            elif oper == self.DONT:
-                pass
-            elif oper == self.DO:
+            elif oper == self.DONT or oper == self.DO:
                 pass
             else:
                 # Unknown operator

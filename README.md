@@ -37,3 +37,15 @@ From the repository root, run all tests or target a single day.
 uv run pytest
 uv run pytest 2026/day01
 ```
+
+## Lint and format
+
+From the repository root, apply Ruff's safe lint fixes and format the code.
+
+```sh
+uv run ruff check .
+uv run ruff format .
+```
+
+To check without editing files, run `uv run ruff check --no-fix .` and
+`uv run ruff format --check .`.

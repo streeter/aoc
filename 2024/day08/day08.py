@@ -1,8 +1,8 @@
 #!/usr/bin/env -S uv run --script
 
+import re
 from collections import defaultdict
 from itertools import combinations
-import re
 
 from utils import read_input_lines
 

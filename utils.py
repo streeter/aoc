@@ -1,12 +1,12 @@
 import re
-from typing import Callable
+from collections.abc import Callable
 
 from ordered_set import OrderedSet
 
 
 def read_input_lines(name="input.txt"):
     with open("input.txt", "r") as fp:
-        return [l.strip() for l in fp.readlines()]
+        return [l.strip() for l in fp]
 
 
 class Matrix(list):
@@ -17,10 +17,7 @@ class Matrix(list):
         return (
             "[\n"
             + "\n".join(
-                [
-                    "[\t" + ",\t".join(['"{}"'.format(col) for col in row]) + "]"
-                    for row in self
-                ]
+                ["[\t" + ",\t".join([f'"{col}"' for col in row]) + "]" for row in self]
             )
             + " ]"
         )
@@ -61,7 +58,7 @@ def middle_of_list[T](seq: list[T]) -> T:
     return seq[middle]
 
 
-class Scanner(object):
+class Scanner:
     def __init__(self, src):
         self.src = src
         self.offset = 0
@@ -77,10 +74,9 @@ class Scanner(object):
         if p == "\r\n" or p.startswith("\r"):
             return True
 
-        if p.startswith("\n"):
-            if self.offset == 0 or self.src[self.offset - 1] != "\r":
-                return True
-        return False
+        return p.startswith("\n") and (
+            self.offset == 0 or self.src[self.offset - 1] != "\r"
+        )
 
     def peek(self, length=1):
         return self.src[self.offset : self.offset + length]
@@ -112,9 +108,7 @@ class Scanner(object):
             func = getattr(regex, search_func)
         except AttributeError:
             raise ValueError(
-                "Object passed as 'pattern' to scan/check/skip does not implement a {0} method".format(
-                    search_func
-                )
+                f"Object passed as 'pattern' to scan/check/skip does not implement a {search_func} method"
             )
 
         m = func(self.src, self.offset)
@@ -199,7 +193,7 @@ class Scanner(object):
 
     def skip_whitespace(self, n=None, multiline=True):
         chars = r"\s" if multiline else "[\b\f\t ]"
-        chars += "+" if n is None else "{{,{0}}}".format(n)
+        chars += "+" if n is None else f"{{,{n}}}"
         skipped = self.skip(chars)
         return 0 if skipped is None else skipped
 
