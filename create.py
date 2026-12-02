@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env -S uv run --script
 
 import argparse
 import datetime
@@ -7,7 +7,7 @@ import sys
 
 ROOT_DIR = os.path.dirname(os.path.realpath(__file__))
 
-DAY_TEMPLATE = """#!/usr/bin/env python
+DAY_TEMPLATE = """#!/usr/bin/env -S uv run --script
 
 from utils import read_input_lines
 
@@ -108,4 +108,4 @@ if __name__ == "__main__":
         input_file.write("")
 
     # symlink the utils file
-    os.symlink(os.path.join(ROOT_DIR, "utils.py"), os.path.join(day_dir, "utils.py"))
+    os.symlink("../../utils.py", os.path.join(day_dir, "utils.py"))
