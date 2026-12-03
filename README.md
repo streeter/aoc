@@ -16,15 +16,19 @@ uv sync
 
 ## Work on a puzzle
 
-Create the starter script, test, and empty input file for a new day. Choose a day
-whose directory does not already exist.
+From anywhere in the repository, run the generator and enter the day when
+prompted. It creates the starter script, test, and empty input file under the
+current year, even when you run it from an older year's directory.
 
 ```sh
-uv run create.py --year 2026 --day 1
+uv run create
 ```
 
-Save your puzzle input in the day's `input.txt`, then run the solution from that
-directory so it can find the input.
+Use `--year` to choose another year or `--day` to skip the prompt, for example
+`uv run create --year 2025 --day 3`.
+
+Save your puzzle input in the new day's `input.txt` and run the solution from
+that directory. For 2026 Day 1, start at the repository root.
 
 ```sh
 cd 2026/day01

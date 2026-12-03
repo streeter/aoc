@@ -2,10 +2,7 @@
 
 import argparse
 import datetime
-import os
-import sys
-
-ROOT_DIR = os.path.dirname(os.path.realpath(__file__))
+from pathlib import Path
 
 DAY_TEMPLATE = """#!/usr/bin/env -S uv run --script
 
@@ -39,72 +36,69 @@ def test_sum_lengths(input, expected):
 """
 
 
-if __name__ == "__main__":
-    today = datetime.date.today()
+def parse_day(value):
+    try:
+        day = int(value)
+        if day > 0:
+            return day
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("Enter a positive day number.")
 
-    parser = argparse.ArgumentParser()
+
+def main():
+    parser = argparse.ArgumentParser(description="Create a new Advent of Code day.")
 
     parser.add_argument(
         "-y",
         "--year",
         type=int,
-        default=today.year,
-        help="The year to create for",
+        default=datetime.date.today().year,
+        help="Puzzle year (defaults to the current year)",
     )
 
     parser.add_argument(
         "-d",
         "--day",
-        type=int,
-        help="The day to create for",
+        type=parse_day,
+        help="Puzzle day (prompts if omitted)",
     )
 
     args = parser.parse_args()
 
-    if not args.day:
-        print("No day specified.")
-        parser.print_usage()
-        sys.exit(1)
+    day = args.day
+    while day is None:
+        try:
+            day = parse_day(input(f"Day to create for {args.year}: "))
+        except argparse.ArgumentTypeError as error:
+            print(error)
+        except EOFError:
+            parser.error("Enter a day at the prompt or pass --day.")
 
-    year_str = str(args.year)
-    day_str = f"{args.day:02d}"
-    day_name = f"day{day_str}"
+    day_name = f"day{day:02d}"
+    # An editable install points directly to the checkout. A wheel lives in site-packages.
+    cwd = Path.cwd()
+    for root in (Path(__file__).resolve().parent, cwd, *cwd.parents):
+        if (root / "pyproject.toml").is_file() and (root / "create.py").is_file():
+            break
+    else:
+        parser.error("Run create from within the Advent of Code repository.")
+    day_dir = root / str(args.year) / day_name
+    try:
+        day_dir.mkdir(parents=True)
+    except FileExistsError:
+        parser.exit(1, f"{day_dir} already exists.\n")
 
-    day_dir = os.path.join(
-        ROOT_DIR,
-        year_str,
-        day_name,
+    script = day_dir / f"{day_name}.py"
+    script.write_text(DAY_TEMPLATE)
+    script.chmod(0o744)
+    (day_dir / f"test_{day_name}.py").write_text(
+        TEST_TEMPLATE.format(day_name=day_name)
     )
+    (day_dir / "input.txt").touch()
+    (day_dir / "utils.py").symlink_to("../../utils.py")
+    print(f"Created {day_dir}")
 
-    # create the year directory
-    os.makedirs(day_dir, exist_ok=True)
 
-    # create the day file
-    file_path = os.path.join(day_dir, day_name + ".py")
-    with open(file_path, "w") as day_file:
-        day_file.write(
-            DAY_TEMPLATE.format(
-                year=year_str,
-                day=day_str,
-                day_name=day_name,
-            )
-        )
-
-    os.chmod(file_path, 0o744)
-
-    # create the test file
-    with open(os.path.join(day_dir, "test_" + day_name + ".py"), "w") as test_file:
-        test_file.write(
-            TEST_TEMPLATE.format(
-                year=year_str,
-                day=day_str,
-                day_name=day_name,
-            )
-        )
-
-    # create the input file
-    with open(os.path.join(day_dir, "input.txt"), "w") as input_file:
-        input_file.write("")
-
-    # symlink the utils file
-    os.symlink("../../utils.py", os.path.join(day_dir, "utils.py"))
+if __name__ == "__main__":
+    main()

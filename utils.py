@@ -1,7 +1,10 @@
 import re
 from collections.abc import Callable
+from typing import TypeVar
 
 from ordered_set import OrderedSet
+
+T = TypeVar("T")
 
 
 def read_input_lines(name="input.txt", func=None) -> list[str]:
@@ -49,13 +52,13 @@ def format_lines_as_numbers(lines):
     return [[int(num) for num in line.split()] for line in number_lines]
 
 
-def split_and_cast[T](
-    seq: list[str], sep: str | None = None, cast: Callable[[str], T] = int
+def split_and_cast(
+    seq: str, sep: str | None = None, cast: Callable[[str], T] = int
 ) -> list[T]:
     return [cast(item) for item in seq.split(sep=sep)]
 
 
-def middle_of_list[T](seq: list[T]) -> T:
+def middle_of_list(seq: list[T]) -> T:
     middle = round((len(seq) - 1) / 2)
 
     return seq[middle]
