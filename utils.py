@@ -65,6 +65,21 @@ def middle_of_list(seq: list[T]) -> T:
 
 
 class Scanner:
+    """Walk a string with `offset` pointing to the next character to read.
+
+    Patterns can be regex strings or compiled expressions. A failed scan
+    returns None and leaves the offset in place. A successful scan can return
+    an empty string, as when scan_to finds its delimiter at the current offset.
+
+    >>> scanner = Scanner("red,blue")
+    >>> scanner.scan_to(",")
+    'red'
+    >>> scanner.get()
+    ','
+    >>> scanner.rest()
+    'blue'
+    """
+
     def __init__(self, src):
         self.src = src
         self.offset = 0
@@ -74,6 +89,7 @@ class Scanner:
         return self.offset >= len(self.src)
 
     def eol(self):
+        """Recognize end of input or the first character of a line ending."""
         if self.eos():
             return True
         p = self.peek(2)
@@ -85,9 +101,11 @@ class Scanner:
         )
 
     def peek(self, length=1):
+        """Return up to length characters and keep the offset in place."""
         return self.src[self.offset : self.offset + length]
 
     def get(self, length=1):
+        """Consume up to length characters, stopping at the end of input."""
         s = self.peek(length)
         self.offset += len(s)
         return s
@@ -103,8 +121,6 @@ class Scanner:
         if self.src is None:
             raise Exception("Scanner called with no string set")
 
-        # if the pattern is a string we need to compile it
-        # if it's not a string we assume it's a compiled regular expression
         if isinstance(pattern, str):
             regex = re.compile(pattern, flags)
         else:
@@ -124,6 +140,8 @@ class Scanner:
         match_pos = None
 
         if m:
+            # A forward search includes the text between the cursor and the match.
+            # scan_to consumes that prefix, while scan_until also consumes the match.
             match_pos = self.offset
             substr = (
                 "" if m.start(0) == match_pos else self.src[self.offset : m.start(0)]
@@ -138,25 +156,31 @@ class Scanner:
         return substr
 
     def check(self, pattern, flags=0):
+        """Return the match at the current offset, leaving the offset in place."""
         return self._check(pattern, flags)
 
     def exists(self, pattern, flags=0):
+        """Look for a match anywhere in the remaining text without consuming it."""
         return (
             self._check(pattern, flags, consume=False, search_func="search") is not None
         )
 
     def scan_to(self, pattern, flags=0):
+        """Consume and return the text before the next match."""
         return self._check(
             pattern, flags, consume=True, consume_match=False, search_func="search"
         )
 
     def scan_until(self, pattern, flags=0):
+        """Consume and return the text through the end of the next match."""
         return self._check(pattern, flags, consume=True, search_func="search")
 
     def scan(self, pattern, flags=0):
+        """Consume and return a match starting at the current offset."""
         return self._check(pattern, flags, consume=True)
 
     def _match(self, strict=True):
+        # These accessors require a recorded match. The base scanner never records one.
         if self._match_history:
             return self._match_history[-1]
         else:
@@ -194,16 +218,23 @@ class Scanner:
         return self._match_info(True)
 
     def skip(self, pattern, flags=0):
+        """Consume a match at the current offset and return its length, or None on failure."""
         m = self._check(pattern, flags, consume=True)
         return None if m is None else len(m)
 
     def skip_whitespace(self, n=None, multiline=True):
+        """Skip up to n whitespace characters and return the count.
+
+        By default, consume all leading whitespace, including line endings.
+        Set multiline=False to consume only spaces and tabs.
+        """
         chars = r"\s" if multiline else "[\b\f\t ]"
         chars += "+" if n is None else f"{{,{n}}}"
         skipped = self.skip(chars)
         return 0 if skipped is None else skipped
 
     def rest(self):
+        """Return the unread suffix, leaving the offset in place."""
         return self.src[self.offset :]
 
 
