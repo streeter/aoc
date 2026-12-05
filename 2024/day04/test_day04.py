@@ -1,6 +1,6 @@
 import pytest
 
-from day04 import search_matrix, search_matrix_for_x
+from .day04 import search_matrix, search_matrix_for_x
 
 
 @pytest.mark.parametrize(

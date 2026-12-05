@@ -22,7 +22,7 @@ if __name__ == "__main__":
 
 TEST_TEMPLATE = """import pytest
 
-from {day_name} import sum_lengths
+from .{day_name} import sum_lengths
 
 
 @pytest.mark.parametrize(

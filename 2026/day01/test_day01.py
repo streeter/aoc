@@ -1,6 +1,6 @@
 import pytest
 
-from day01 import multiply_least_common, multiply_most_common
+from .day01 import multiply_least_common, multiply_most_common
 
 
 @pytest.mark.parametrize(

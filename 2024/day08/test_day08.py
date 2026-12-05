@@ -1,6 +1,6 @@
 import pytest
 
-from day08 import compute_all_antinodes, compute_antinodes
+from .day08 import compute_all_antinodes, compute_antinodes
 
 
 @pytest.mark.parametrize(

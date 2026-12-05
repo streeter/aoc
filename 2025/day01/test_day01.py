@@ -1,10 +1,10 @@
 import pytest
 
-from day01 import sum_lengths
+from .day01 import find_password
 
 
 @pytest.mark.parametrize(
-    "input,expected",
+    "rotations,expected",
     [
         [
             [
@@ -21,7 +21,9 @@ from day01 import sum_lengths
             ],
             3,
         ],
+        [["R250", "L200"], 2],
+        [["L51"], 0],
     ],
 )
-def test_sum_lengths(input, expected):
-    assert sum_lengths(input) == expected
+def test_find_password(rotations, expected):
+    assert find_password(rotations) == expected

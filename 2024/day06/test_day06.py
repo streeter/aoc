@@ -1,7 +1,8 @@
 import pytest
 
-from day06 import move_guard
 from utils import Matrix
+
+from .day06 import move_guard
 
 
 @pytest.mark.parametrize(

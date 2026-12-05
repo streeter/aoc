@@ -2,7 +2,7 @@ import operator
 
 import pytest
 
-from day07 import concatenate, solve_equation
+from .day07 import concatenate, solve_equation
 
 BASE_OPERATIONS = [operator.mul, operator.add]
 EXTENDED_OPS = BASE_OPERATIONS + [concatenate]

@@ -1,6 +1,6 @@
 import pytest
 
-from day02 import travel_distance, farthest_distance
+from .day02 import farthest_distance, travel_distance
 
 
 @pytest.mark.parametrize(

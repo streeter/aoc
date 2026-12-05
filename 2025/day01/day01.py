@@ -4,11 +4,19 @@ from utils import read_input_lines
 
 
 def find_password(lines):
-    return sum([len(line) for line in lines])
+    position = 50
+    password = 0
+    for rotation in lines:
+        distance = int(rotation[1:])
+        if rotation[0] == "L":
+            distance = -distance
+        position = (position + distance) % 100
+        if position == 0:
+            password += 1
+    return password
 
 
 if __name__ == "__main__":
     lines = read_input_lines()
 
-    # TODO
-    find_password(lines)
+    print(find_password(lines))
