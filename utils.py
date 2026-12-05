@@ -119,7 +119,7 @@ class Scanner:
         consume_match=True,
     ):
         if self.src is None:
-            raise Exception("Scanner called with no string set")
+            raise ValueError("Scanner called with no string set")
 
         if isinstance(pattern, str):
             regex = re.compile(pattern, flags)
@@ -185,7 +185,7 @@ class Scanner:
             return self._match_history[-1]
         else:
             if strict:
-                raise Exception("No matches recorded")
+                raise RuntimeError("No matches recorded")
         return None
 
     def matched(self):
@@ -193,7 +193,9 @@ class Scanner:
 
     def _matched_exception(self):
         if not self.matched():
-            raise Exception("Cannot access match information: most recent match failed")
+            raise RuntimeError(
+                "Cannot access match information: most recent match failed"
+            )
 
     def match(self):
         self._matched_exception()

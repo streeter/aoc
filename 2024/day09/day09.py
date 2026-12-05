@@ -20,7 +20,7 @@ if __name__ == "__main__":
 
     line = lines[0]
 
-    disk = dict()
+    disk = {}
     free = []
     free_chunks = {}
     file_chunks = {}
@@ -80,7 +80,7 @@ if __name__ == "__main__":
 
     D = line
 
-    disk = dict()
+    disk = {}
     free = set()
     chunks = {}
     fmap = {}
@@ -115,7 +115,3 @@ if __name__ == "__main__":
                 if rem > 0:
                     chunks[cs + size] = rem
                 break
-
-    import pdb
-
-    pdb.set_trace()
